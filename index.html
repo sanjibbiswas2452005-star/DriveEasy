@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEase | Premium Car Rental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="auth-page">
+        <div class="auth-container" id="login-form">
+            <h2>Login to DriveEase</h2>
+            <input type="text" placeholder="Username" id="user">
+            <input type="password" placeholder="Password" id="pass">
+            <button class="btn btn-primary" style="width: 100%;" onclick="handleLogin()">Login</button>
+            <p style="margin-top: 15px; text-align: center;">New here? <a href="#" onclick="toggleAuth()">Sign Up</a></p>
+        </div>
+
+        <div class="auth-container hidden" id="signup-form">
+            <h2>Create Account</h2>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email Address">
+            <input type="password" placeholder="Create Password">
+            <button class="btn btn-primary" style="width: 100%;" onclick="handleLogin()">Sign Up</button>
+            <p style="margin-top: 15px; text-align: center;">Have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+        </div>
+    </section>
+
+    <main id="main-content" class="hidden">
+        <nav>
+            <div class="logo">DriveEase</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#cars">Cars</a>
+                <a href="#booking">Booking</a>
+                <a href="#contact">Contact</a>
+                <button class="btn btn-primary" onclick="handleLogout()" style="margin-left: 20px; padding: 8px 15px;">Logout</button>
+            </div>
+        </nav>
+
+        <section id="home" class="section">
+            <div class="hero-text">
+                <h1>Fast & Easy Way To Rent A Car</h1>
+                <p>Discover the best car rental deals with DriveEase. Perfect rides for every journey.</p>
+                <div class="key-points">
+                    <div class="point">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Secure Booking</h4>
+                    </div>
+                    <div class="point">
+                        <i class="fas fa-car"></i>
+                        <h4>Newest Fleet</h4>
+                    </div>
+                    <div class="point">
+                        <i class="fas fa-headset"></i>
+                        <h4>24/7 Support</h4>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 30px;" onclick="location.href='#cars'">View Our Fleet</button>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2 style="text-align: center; margin-bottom: 40px;">About DriveEase</h2>
+            <div class="about-flex">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=600" alt="About Us">
+                <div class="about-text">
+                    <h3>Your Journey, Our Priority</h3>
+                    <p>We provide a seamless digital experience, transparent pricing, and a diverse range of vehicles to suit every budget.</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i> Over 500+ Luxury Cars</li>
+                        <li><i class="fas fa-check-circle"></i> Flexible Rental Plans</li>
+                        <li><i class="fas fa-check-circle"></i> No Hidden Charges</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="cars" class="section car-bg">
+            <h2 style="text-align: center; margin-bottom: 10px;">Our Premium Fleet</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Choose from our top-rated vehicles</p>
+            <div class="car-grid" id="car-container">
+                <div class="car-card">
+                    <img src="alto k10.avif" class="car-img">
+                    <div class="car-info">
+                        <h3>alto k10</h3>
+                        <p>Hatchback |Mileage</p>
+                        <p class="car-price">Rs-900 / Day</p>
+                        <button class="btn btn-primary" onclick="bookNow('alto k10')">Rent Now</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="hyundai santro.webp" class="car-img">
+                    <div class="car-info">
+                        <h3>Hyundai</h3>
+                        <p>Sedan/Hatchback/SUV | Comfort</p>
+                        <p class="car-price">Rs-1200 / Day</p>
+                        <button class="btn btn-primary" onclick="bookNow('Hyundai')">Rent Now</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="Renault Triber.jpg" class="car-img">
+                    <div class="car-info">
+                        <h3>Renault</h3>
+                        <p>Hatchback | Stylish</p>
+                        <p class="car-price">Rs-1500/ Day</p>
+                        <button class="btn btn-primary" onclick="bookNow('Renault')">Rent Now</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="swiftdzire.webp" class="car-img">
+                    <div class="car-info">
+                        <h3>Swift dzire</h3>
+                        <p>Sedan| Spacious</p>
+                        <p class="car-price">Rs-1500 / Day</p>
+                        <button class="btn btn-primary" onclick="bookNow('Swiftdzire')">Rent Now</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="Tata-Punch.jpg" class="car-img">
+                    <div class="car-info">
+                        <h3>Tata-Punch</h3>
+                        <p>Micro SUV| Safety</p>
+                        <p class="car-price">Rs-1900/ Day</p>
+                        <button class="btn btn-primary" onclick="bookNow('Tata-Punch')">Rent Now</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="thar.avif" class="car-img">
+                    <div class="car-info">
+                        <h3>Thar</h3>
+                        <p>SUV | Offroad</p>
+                        <p class="car-price">Rs-1999/ Day</p>
+                        <button class="btn btn-primary" onclick="bookNow('Thar')">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="section">
+            <h2 style="text-align: center; margin-bottom: 40px;">Book Your Ride</h2>
+            <div class="booking-container">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>Select Car</label>
+                        <select id="carSelect" required>
+                            <option value="">-- Select Car --</option>
+                            <option>Porsche 911</option>
+                            <option>BMW M4</option>
+                            <option>Ferrari 488</option>
+                            <option>Tesla Model S</option>
+                            <option>Mercedes C-Class</option>
+                            <option>Audi R8</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pickup Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Return Date</label>
+                            <input type="date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Pickup Location</label>
+                        <input type="text" placeholder="Enter Address" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Confirm Booking</button>
+                </form>
+            </div>
+        </section>
+
+        <footer id="contact" class="footer">
+            <div class="footer-grid">
+                <div>
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                    <p><i class="fas fa-envelope"></i> support@driveease.com</p>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Email">
+                        <button class="btn btn-primary">Join</button>
+                    </div>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 DriveEase - All Rights Reserved.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
